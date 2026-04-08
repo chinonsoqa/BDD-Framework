@@ -1,0 +1,30 @@
+{
+  "name": "cypress-converted-bdd-project",
+  "version": "1.0.0",
+  "description": "Cypress BDD project using Gherkin/Cucumber - converted from Mocha-style tests",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "scripts": {
+    "test": "npx cypress run",
+    "open": "npx cypress open",
+    "headed": "npx cypress run --headed",
+    "headless": "npx cypress run --headless",
+    "test:allure": "npx cypress run",
+    "generate:allure": "allure generate allure-results --clean -o allure-report",
+    "open:allure": "allure open allure-report",
+    "report": "npm run test:allure && npm run generate:allure && npm run open:allure"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/e2e/step_definitions/**/*.{js,ts}"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.4",
+    "allure-commandline": "^2.36.0",
+    "allure-cypress": "^2.15.1",
+    "cypress": "^15.13.0",
+    "esbuild": "^0.25.0"
+  }
+}
